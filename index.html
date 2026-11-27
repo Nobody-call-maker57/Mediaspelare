@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Studio – Video, Ljud & Canvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Mediaspelare</h1>
+    <div class="mode-switch">
+      <button id="btn-mode-video" class="active">Video-läge</button>
+      <button id="btn-mode-audio">Ljud-läge</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mediaspelare & Canvas-yta -->
+    <section class="player-section">
+      <div class="canvas-wrapper">
+        <!-- Dolda HTML5 mediaelement som styr uppspelningen -->
+        <video id="video-element" crossorigin="anonymous" playsinline loop
+          src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4">
+        </video>
+        <audio id="audio-element" crossorigin="anonymous" loop
+          src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+        </audio>
+
+        <!-- Canvas där video och ljudvisualisering ritas upp -->
+        <canvas id="media-canvas" width="800" height="450"></canvas>
+      </div>
+
+      <!-- Egendesignade kontroller -->
+      <div class="controls">
+        <div class="progress-container" id="progress-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="control-buttons">
+          <div class="left-controls">
+            <button id="btn-play" title="Spela">▶ Spela</button>
+            <button id="btn-pause" title="Pausa">⏸ Pausa</button>
+            <button id="btn-rewind" title="Backa 5s">⏪ -5s</button>
+            <button id="btn-forward" title="Framåt 5s">⏩ +5s</button>
+            <span class="time-display">
+              <span id="current-time">00:00</span> / <span id="duration">00:00</span>
+            </span>
+          </div>
+
+          <div class="right-controls">
+            <button id="btn-mute" title="Ljud av/på">🔊</button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" aria-label="Volym">
+            <span id="volume-label">80%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidopanel för Canvas-effekter & filuppladdning -->
+    <aside class="sidebar">
+      <div class="card">
+        <h2>Ladda egen fil</h2>
+        <label class="file-upload">
+          Välj Video-fil (.mp4, .webm)
+          <input type="file" id="upload-video" accept="video/*">
+        </label>
+        <label class="file-upload">
+          Välj Ljud-fil (.mp3, .wav, .ogg)
+          <input type="file" id="upload-audio" accept="audio/*">
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Canvas Videofilter</h2>
+        <select id="filter-select">
+          <option value="none">Normal (Inget filter)</option>
+          <option value="grayscale">Svartvitt</option>
+          <option value="invert">Inverterad (Negativ)</option>
+          <option value="mirror">Spegelvänd</option>
+          <option value="pixelate">Retro Pixel-effekt</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2>Ljudvisualisering</h2>
+        <select id="visualizer-select">
+          <option value="bars">Frekvensstaplar</option>
+          <option value="wave">Oscilloskop (Vågform)</option>
+          <option value="none">Avstängd (i videoläge)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2>Canvas Verktyg</h2>
+        <button id="btn-snapshot" class="action-btn">📸 Spara ögonblicksbild (PNG)</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
