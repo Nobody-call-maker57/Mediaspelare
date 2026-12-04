@@ -48,7 +48,7 @@ body {
 
 .mode-switch button.active {
   background-color: var(--accent);
-  color: white;
+  color: rgb(15, 15, 15);
   border-color: var(--accent);
 }
 
